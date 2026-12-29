@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="Cry216 — Joi Blade Runner 2049" src="./assets/hero.gif" width="100%" />
+  <img alt="Cry216 — Joi Bridge Blade Runner 2049" src="./assets/hero.gif" width="100%" />
 </p>
 
 <p align="center">
