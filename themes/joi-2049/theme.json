@@ -1,0 +1,6 @@
+{
+  "id": "joi-2049",
+  "name": "Blade Runner 2049 — Joi",
+  "snake_light": "dist/github-snake.svg?palette=github-light&color_snake=#ec4899",
+  "snake_dark": "dist/github-snake-dark.svg?palette=github-dark&color_snake=#38bdf8&color_dots=#121324,#3b0764,#86198f,#ec4899,#f59e0b"
+}

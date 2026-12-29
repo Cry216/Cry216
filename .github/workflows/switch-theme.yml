@@ -1,0 +1,70 @@
+name: Switch Profile Theme
+
+on:
+  workflow_dispatch:
+    inputs:
+      theme:
+        description: "Select GitHub profile theme"
+        type: choice
+        required: true
+        default: joi-2049
+        options:
+          - cc-geass
+          - joi-2049
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-profile-assets
+  cancel-in-progress: false
+
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Activate selected theme
+        id: theme
+        env:
+          TARGET_THEME: ${{ inputs.theme }}
+        run: python scripts/switch_theme.py
+
+      - name: Commit switched profile theme
+        env:
+          TARGET_THEME: ${{ inputs.theme }}
+        run: |
+          if [ -n "$(git status --porcelain README.md active_theme.txt assets/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md active_theme.txt assets/
+            git commit -m "style: switch profile theme to ${TARGET_THEME} [skip ci]"
+            git push
+          fi
+
+      - name: Regenerate themed contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            ${{ steps.theme.outputs.snake_light }}
+            ${{ steps.theme.outputs.snake_dark }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish snake SVGs to output branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
