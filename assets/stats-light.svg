@@ -40,11 +40,11 @@
   <line x1="24" y1="39" x2="856" y2="39" stroke="#e2e8f0" />
 
   <rect x="24" y="50" width="186" height="50" rx="8" fill="#ffffff" fill-opacity="0.82" stroke="#15803d" stroke-opacity="0.35" />
-  <text x="38" y="75" class="kpi-val kpi-em">277</text>
+  <text x="38" y="75" class="kpi-val kpi-em">279</text>
   <text x="38" y="91" class="kpi-lbl">contributions (last year)</text>
 
   <rect x="222" y="50" width="186" height="50" rx="8" fill="#ffffff" fill-opacity="0.82" stroke="#e2e8f0" />
-  <text x="236" y="75" class="kpi-val">74</text>
+  <text x="236" y="75" class="kpi-val">77</text>
   <text x="236" y="91" class="kpi-lbl">active coding days</text>
 
   <rect x="24" y="110" width="186" height="50" rx="8" fill="#ffffff" fill-opacity="0.82" stroke="#e11d48" stroke-opacity="0.35" />
@@ -60,18 +60,18 @@
   <text x="452" y="61" class="sec-hdr">CODEBASE LANGUAGES</text>
   <rect x="452" y="70" width="404" height="11" rx="5.5" fill="#e2e8f0" />
   <g clip-path="url(#barClip)">
-    <rect x="452.0" y="70" width="270.0" height="11" fill="#16a34a" />
-    <rect x="722.0" y="70" width="79.1" height="11" fill="#e11d48" />
+    <rect x="452.0" y="70" width="270.2" height="11" fill="#16a34a" />
+    <rect x="722.2" y="70" width="79.0" height="11" fill="#e11d48" />
     <rect x="801.1" y="70" width="46.7" height="11" fill="#0284c7" />
     <rect x="847.8" y="70" width="5.5" height="11" fill="#ca8a04" />
     <rect x="853.3" y="70" width="2.7" height="11" fill="#64748b" />
   </g>
   <circle cx="457" cy="100" r="4" fill="#16a34a" />
   <text x="468" y="104" class="lang-name">Python</text>
-  <text x="642" y="104" text-anchor="end" class="lang-pct">66.8%</text>
+  <text x="642" y="104" text-anchor="end" class="lang-pct">66.9%</text>
   <circle cx="663" cy="100" r="4" fill="#e11d48" />
   <text x="674" y="104" class="lang-name">HTML</text>
-  <text x="848" y="104" text-anchor="end" class="lang-pct">19.6%</text>
+  <text x="848" y="104" text-anchor="end" class="lang-pct">19.5%</text>
   <circle cx="457" cy="124" r="4" fill="#0284c7" />
   <text x="468" y="128" class="lang-name">TypeScript</text>
   <text x="642" y="128" text-anchor="end" class="lang-pct">11.6%</text>
