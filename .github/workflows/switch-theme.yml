@@ -7,22 +7,22 @@ on:
         description: "Select GitHub profile theme"
         type: choice
         required: true
-        default: joi-2049
+        default: cc-geass
         options:
-          - cc-geass
           - joi-2049
+          - cc-geass
 
 permissions:
   contents: write
 
 concurrency:
-  group: sync-profile-assets
+  group: switch-profile-theme
   cancel-in-progress: false
 
 jobs:
   switch:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
 
     steps:
       - name: Checkout repository
@@ -34,7 +34,6 @@ jobs:
           python-version: "3.12"
 
       - name: Activate selected theme
-        id: theme
         env:
           TARGET_THEME: ${{ inputs.theme }}
         run: python scripts/switch_theme.py
@@ -50,21 +49,3 @@ jobs:
             git commit -m "style: switch profile theme to ${TARGET_THEME} [skip ci]"
             git push
           fi
-
-      - name: Regenerate themed contribution snake
-        uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            ${{ steps.theme.outputs.snake_light }}
-            ${{ steps.theme.outputs.snake_dark }}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Publish snake SVGs to output branch
-        uses: crazy-max/ghaction-github-pages@v4
-        with:
-          target_branch: output
-          build_dir: dist
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

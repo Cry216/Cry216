@@ -1,4 +1,4 @@
-"""Activate a named profile theme from themes/<name>/ and emit snake config for GitHub Actions."""
+"""Activate a named profile theme from themes/<name>/."""
 
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ def get_active_theme() -> str:
         name = ACTIVE_THEME_FILE.read_text(encoding="utf-8").strip()
         if name in list_themes():
             return name
-    return "cc-geass"
+    return "joi-2049"
 
 
 def load_theme_json(theme_name: str) -> dict:
@@ -46,7 +46,6 @@ def activate_theme(theme_name: str) -> dict:
     if not theme_readme.is_file() or not theme_assets.is_dir():
         raise FileNotFoundError(f"Theme {theme_name!r} is missing README.md or assets/")
 
-    # Copy README.md and replace assets cleanly with selected theme's assets
     shutil.copy2(theme_readme, ROOT_DIR / "README.md")
     if ASSETS_DIR.exists():
         shutil.rmtree(ASSETS_DIR)
@@ -55,31 +54,14 @@ def activate_theme(theme_name: str) -> dict:
     return spec
 
 
-def write_github_outputs(spec: dict) -> None:
-    gh_out = os.environ.get("GITHUB_OUTPUT")
-    if not gh_out:
-        return
-    with open(gh_out, "a", encoding="utf-8") as fp:
-        fp.write(f"theme_id={spec['id']}\n")
-        fp.write(f"snake_light={spec['snake_light']}\n")
-        fp.write(f"snake_dark={spec['snake_dark']}\n")
-
-
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
-    if args and args[0] == "--print-outputs":
-        spec = load_theme_json(get_active_theme())
-        write_github_outputs(spec)
-        print(f"Active theme: {spec['id']}")
-        return 0
-
     target = (args[0] if args else os.environ.get("TARGET_THEME", "")).strip()
     if not target:
         print(f"Usage: switch_theme.py <{'|'.join(list_themes())}>", file=sys.stderr)
         return 1
 
     spec = activate_theme(target)
-    write_github_outputs(spec)
     print(f"Switched active profile theme to: {spec['id']} ({spec['name']})")
     return 0
 

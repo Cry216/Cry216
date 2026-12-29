@@ -1,6 +1,4 @@
 {
   "id": "cc-geass",
-  "name": "Code Geass — C.C.",
-  "snake_light": "dist/github-snake.svg?palette=github-light&color_snake=#e11d48",
-  "snake_dark": "dist/github-snake-dark.svg?palette=github-dark&color_snake=#f43f5e&color_dots=#141820,#0e4429,#1b7f48,#4ade80,#f5c542"
+  "name": "Code Geass — C.C."
 }
