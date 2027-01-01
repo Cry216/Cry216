@@ -1,21 +1,3 @@
-<p align="center">
-  <img alt="Cry216 — Joi Blade Runner 2049" src="./assets/hero.gif" width="100%" />
-</p>
+<p align="center"><img width="71.15%" src="./assets/title.svg" alt="Cry216 — Los Angeles 2049" /><img width="28.85%" src="./assets/joi.gif" alt="Joi" /></p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/contract-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/contract-light.svg" />
-    <img alt="Cry216 quote terminal" src="./assets/contract-dark.svg" width="100%" />
-  </picture>
-</p>
-
-<p align="center">
-  <a href="https://music.youtube.com/watch?v=A_L27LIbkMM">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/player-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/player-light.svg" />
-      <img alt="Now Playing: Save That Shit (miro mashup)" src="./assets/player-dark.svg" width="100%" />
-    </picture>
-  </a>
-</p>
+<p align="center"><a href="https://music.youtube.com/watch?v=A_L27LIbkMM"><picture><source media="(max-width: 860px)" srcset="./assets/track.svg" /><img width="100%" src="./assets/player.svg" alt="Save That Shit (miro mashup) — Open in YouTube Music" /></picture></a></p>

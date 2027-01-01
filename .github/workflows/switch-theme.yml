@@ -10,6 +10,7 @@ on:
         default: joi-bridge
         options:
           - joi-bridge
+          - joi-portrait
           - joi-2049
           - cc-geass
 
